@@ -196,7 +196,7 @@
     }, false);
 }
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbw7KeuN0XckEqU9V4wRxR3O8T9Rl6cC2jQesEOpOsNJTF09ZylpVFZWJnqo0aff1YNFRw/exec';
-    const PRICES = { sign_cheki: 3000, sign_cheki_2000: 2000, white_cheki: 2000, twoshot: 3000, tiktok: 3500, kakomi: 4000, kakomi_shame: 5000, wide_cheki: 5000, item_sign: 4500, omiyokuri: 1500, tsuribori: 2000 };
+    const PRICES = { sign_cheki: 3000, sign_cheki_2000: 2000, white_cheki: 2000, twoshot: 3000, tiktok: 3500, kakomi: 4000, kakomi_shame: 5000, wide_cheki: 5000, item_sign: 4500, omiyokuri: 1500, tsuribori: 2000, uranai: 4000 };
 
     window.onload = async function() {
         try {
@@ -232,8 +232,8 @@
             });
             totalExpense += rowTotal;
 
-            // サインあり + 白チェキの合計枚数
-            totalCheki += (parseInt(row.sign_cheki) || 0) + (parseInt(row.white_cheki) || 0);
+            // サインチェキ（¥3,000／¥2,000）+ 白チェキ + 集合ワイドチェキの合計枚数
+            totalCheki += (parseInt(row.sign_cheki) || 0) + (parseInt(row.sign_cheki_2000) || 0) + (parseInt(row.white_cheki) || 0) + (parseInt(row.wide_cheki) || 0);
 
             if (row.attendance === "参戦" || row.attendance === "参加") {
                 attendCount++;
