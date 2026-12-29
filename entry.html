@@ -388,6 +388,15 @@
                     <div class="counter-btn" onclick="stepCount('tsuribori', 1)">+</div>
                 </div>
             </div>
+
+            <div class="option-counter-row">
+                <div class="option-name">占い券 (¥4,000)</div>
+                <div class="counter-controls">
+                    <div class="counter-btn" onclick="stepCount('uranai', -1)">-</div>
+                    <div class="counter-val" id="val-uranai">0</div>
+                    <div class="counter-btn" onclick="stepCount('uranai', 1)">+</div>
+                </div>
+            </div>
         </div>
 
         <button type="submit" class="submit-btn" id="submitBtn">送信してスプレッドシートへ記録</button>
@@ -419,7 +428,8 @@
         wide_cheki: 5000,
         item_sign: 4500,
         omiyokuri: 1500,
-        tsuribori: 2000
+        tsuribori: 2000,
+        uranai: 4000
     };
 
     // 各オプションの枚数管理用カウント
@@ -434,7 +444,8 @@
         wide_cheki: 0,
         item_sign: 0,
         omiyokuri: 0,
-        tsuribori: 0
+        tsuribori: 0,
+        uranai: 0
     };
 
     // 画面が読み込まれたときの処理
@@ -550,6 +561,7 @@
             item_sign: counts.item_sign,
             omiyokuri: counts.omiyokuri,
             tsuribori: counts.tsuribori,
+            uranai: counts.uranai,
             total_fee: ticket_fee + total_cheki_fee
         };
 
